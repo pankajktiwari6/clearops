@@ -14,18 +14,24 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{p
 </style></head><body><div id="app"></div>
 <script>
 const ROLES={
- delivery:{name:"Delivery Manager",screens:["dashboard","projects","timeplanner"]},
- admin:{name:"Platform Administrator",screens:["dashboard","setup","users","roles"]}};
-const ACCOUNTS={}; 
+ delivery:{name:"Delivery Manager",screens:["dashboard","projects","opportunities","timecards","timeplanner","timeoff"]},
+ admin:{name:"Platform Administrator",screens:["dashboard","resources","rates","holidays","users","roles","integration"]}};
+const ACCOUNTS={};
 ["pankaj.tiwari","pankaj.bisht","sai.akula","kamal.singh"].forEach(p=>{
  ACCOUNTS[p+".dm"]={person:p,role:"delivery"};ACCOUNTS[p+".admin"]={person:p,role:"admin"};});
 const SCREENS={
- dashboard:["Dashboard","Overview of your workspace",()=>`<div class=cards><div class=card>Active projects<b>42</b></div><div class=card>Open timecards<b>128</b></div><div class=card>Utilisation<b>86%</b></div></div>`],
- projects:["Projects","gold.Project_Master / ProjectWBS / ProjectEstimator",()=>tbl(["Project","Client","Status","Budget"],[["PRJ-1001","Contoso","Active","$420k"],["PRJ-1002","Fabrikam","Planning","$180k"],["PRJ-1003","Northwind","Active","$610k"]])],
- timeplanner:["Time Planner","gold.ProjectTimePlanner / Team / TimeOff",()=>tbl(["Resource","Project","Week","Hours"],[["A. Rao","PRJ-1001","W50","40"],["S. Mehta","PRJ-1003","W50","32"],["L. Chen","PRJ-1002","W51","24"]])],
- setup:["Setup","Resource, LOB, Grade, FX Rate, Rate Card",()=>`<span class=btn>+ New Rate Card</span>`+tbl(["Grade","LOB","Rate","Currency"],[["G5","Consulting","$120","USD"],["G6","Consulting","$150","USD"],["G4","Delivery","€95","EUR"]])],
- users:["User Management","gold.ClearOps_UserLogin / Access",()=>`<span class=btn>+ Add User</span>`+tbl(["Username","Role","Status"],Object.entries(ACCOUNTS).map(([u,a])=>[u,ROLES[a.role].name,"Active"]))],
- roles:["Roles & Permissions","gold.ClearOps_Role / Page / Permission",()=>tbl(["Role","Screens"],Object.values(ROLES).map(r=>[r.name,r.screens.join(", ")]))]};
+ dashboard:["Dashboard","Active projects, open timecards, utilisation",()=>`<div class=cards><div class=card>Active projects<b>42</b></div><div class=card>Open timecards<b>128</b></div><div class=card>Utilisation<b>86%</b></div></div>`],
+ projects:["Projects","Project, ProjectWBS, ProjectEstimator, ProjectSTP",()=>tbl(["Project","Client","Status","Budget"],[["PRJ-1001","Contoso","Active","$420k"],["PRJ-1002","Fabrikam","Planning","$180k"],["PRJ-1003","Northwind","Active","$610k"]])],
+ opportunities:["Opportunities","SalesforceOpportunity",()=>tbl(["Opportunity","Account","Stage","Amount"],[["OPP-501","Contoso","Proposal","$300k"],["OPP-502","Adatum","Negotiation","$150k"]])],
+ timecards:["Timecards","OTLTimecard, ProjectTimecard",()=>tbl(["Resource","Project","Week","Hours","Status"],[["A. Rao","PRJ-1001","W50","40","Approved"],["S. Mehta","PRJ-1003","W50","38","Submitted"]])],
+ timeplanner:["Time Planner","ProjectTimePlanner, Team",()=>tbl(["Resource","Project","Week","Hours"],[["A. Rao","PRJ-1001","W50","40"],["S. Mehta","PRJ-1003","W50","32"],["L. Chen","PRJ-1002","W51","24"]])],
+ timeoff:["Time Off","TimeOff, WorkdayEmployeeTimeOff",()=>tbl(["Employee","From","To","Type"],[["A. Rao","12 Dec","16 Dec","Annual"],["L. Chen","20 Dec","22 Dec","Sick"]])],
+ resources:["Setup - Resources & Grades","Resource, LOB, Grade, Employee",()=>`<span class=btn>+ New Resource</span>`+tbl(["Resource","Grade","LOB"],[["A. Rao","G5","Consulting"],["S. Mehta","G6","Consulting"],["L. Chen","G4","Delivery"]])],
+ rates:["Setup - Rates","RateCard, FXRate, Passthrough",()=>`<span class=btn>+ New Rate Card</span>`+tbl(["Grade","LOB","Rate","Currency"],[["G5","Consulting","$120","USD"],["G6","Consulting","$150","USD"],["G4","Delivery","EUR 95","EUR"]])],
+ holidays:["Setup - Holidays","Holiday",()=>tbl(["Date","Holiday","Month"],[["25 Dec","Christmas","December"],["01 Jan","New Year","January"]])],
+ users:["User Management","UserLogin, Login",()=>`<span class=btn>+ Add User</span>`+tbl(["Username","Role","Status"],Object.entries(ACCOUNTS).map(([u,a])=>[u,ROLES[a.role].name,"Active"]))],
+ roles:["Roles & Permissions","Role, Page, Access, Permission",()=>tbl(["Role","Screens"],Object.values(ROLES).map(r=>[r.name,r.screens.join(", ")]))],
+ integration:["Integration Status & Logs","AdminIntegrationStatus, Log",()=>tbl(["Source","Last run","Status"],[["Oracle Fusion","06:00","Success"],["Salesforce","06:10","Success"],["Workday","06:20","Warning"]])]};
 function tbl(h,r){return `<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`}
 const q=new URLSearchParams(location.search),u=q.get("user"),s=q.get("screen");
 const acc=ACCOUNTS[u];let html;
