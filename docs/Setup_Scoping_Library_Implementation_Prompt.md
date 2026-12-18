@@ -14,11 +14,9 @@ Before coding: read `README.md` in `clearops_microservices`, `app/api/crud.py`, 
 
 ```
 Setup (home)                      -> tile "Scoping Library"
- └ Scoping Library                -> tiles "Deliverables", "Tactics"
-    ├ Deliverables (list + edit dialog)
-    └ Tactics      (list + edit dialog)
+ └ Scoping Library                -> one page with two tabs: [Deliverables] [Tactics]
 ```
-Breadcrumbs: `Setup › Scoping Library › Deliverables`, each crumb clickable.
+Navigation is two levels only: **Setup → Scoping Library**. There is no intermediate "Deliverables / Tactics" tile page; Deliverables and Tactics are tabs (default: Deliverables) on the Scoping Library page, each with its own list, filters and edit dialog. Breadcrumb: `Setup › Scoping Library`, with `Setup` clickable. The active tab is reflected in the URL (e.g. `/setup/scoping-library?tab=tactics`) so it can be deep-linked.
 
 ### 1.1 Deliverables list
 - Columns: **Deliverable** (name), **Description**, **Title #** (count of *distinct* labor titles), **Labor/PT** (`laborLines / nonLaborLines`), **Status** (Active/Inactive badge), **Edit** action. Also show the generated code (`DLV-0001`) and last-updated date.
@@ -92,11 +90,11 @@ Generic CRUD from `crud.py` covers simple tables (library, tactic). Add custom r
 - Tactics: `GET/POST/PUT /api/setup/scoping-tactics` (+ status filter), `GET /available`.
 - Errors: 422 with `{field, message}` using the exact messages in section 1; 409 for duplicate name.
 
-Gateway: add routes/caching consistent with existing read-cache; invalidate cache entries for these resources on write. Access control: reuse the Admin `Page/Access/Permission` model — register pages `Setup`, `Scoping Library`, `Deliverables`, `Tactics`; read for all scoping users, write only for roles with Setup edit permission.
+Gateway: add routes/caching consistent with existing read-cache; invalidate cache entries for these resources on write. Access control: reuse the Admin `Page/Access/Permission` model — register pages `Setup` and `Scoping Library` (tabs inherit its permission); read for all scoping users, write only for roles with Setup edit permission.
 
 ## 5. Frontend contract (if/when the React/TS app is in the repo; otherwise deliver typed API clients + a short UI spec)
 
-Reproduce prototype behaviour: tile navigation, breadcrumbs, filter bar (Library, Status), list table, modal dialogs for Deliverable and Tactic, inline validation errors, dirty-state free dialogs (no autosave; Save/Cancel), line grid with type-dependent input (Labor → title select; others → text), numeric inputs with min 0, list refresh after save. Keep the prototype's wording for labels and messages.
+Reproduce prototype behaviour: tile navigation (Setup → Scoping Library), tabs for Deliverables/Tactics, breadcrumbs, filter bar (Library, Status), list table, modal dialogs for Deliverable and Tactic, inline validation errors, dirty-state free dialogs (no autosave; Save/Cancel), line grid with type-dependent input (Labor → title select; others → text), numeric inputs with min 0, list refresh after save. Keep the prototype's wording for labels and messages.
 
 ## 6. How the library feeds Scoping (build the read side now)
 
