@@ -9,6 +9,16 @@ Optimize the existing **Reports > Resource Utilization by Month** screen (`/repo
 - **Out:** database schema, data pipeline, authentication and roles, deployment, new libraries, the grid version of the report, and other reports.
 - Keep API endpoints and response fields unchanged. If a change below cannot be done without altering them, stop and ask me.
 
+## Resource LOB source (required)
+- Resource LOB comes from the employee master table, `gold.Employee_Master`, joined to the report's people by HRID. Do not take it from `gold.Resources.LOB_Id`.
+- Name: `Employee_Master.LOB_ID` -> `gold.LOB.LOB_Name`. If `LOB_ID` is empty, use `Employee_Master.Line_Of_Business`. If both are empty, the person has no resource LOB.
+- Use this one value everywhere: the Resource LOB filter and its options, the name line under each person, the person panel, the Cross-LOB flag and percentage, saved views and the Excel export.
+- The filter lists the distinct resource LOBs of people in scope. Several selections are OR; it is AND with the other filters. Apply it to the people before calculating tiles, footer and counts.
+- Project LOB still comes from the project, not from the employee.
+- Before editing, report how many people have a different LOB in `Employee_Master` and in `Resources`, and how many have none.
+
+This changes where the value is read from, in the business logic. Keep the response field names the same.
+
 ## Step 1: review before editing
 Read the report's code and `docs/resource-utilization/` if present. List what you found (duplicated calculations, unnecessary re-renders or requests, slow loops, large components, bugs) and your plan. Wait for my approval.
 

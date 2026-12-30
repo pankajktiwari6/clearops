@@ -13,6 +13,14 @@ Implement the changes below in **Reports > Resource Utilization by Month** (rout
 4. Where "Changes agreed in review" conflicts with the spec or base behaviour, the changes win.
 5. Tell me your plan and any missing tables or endpoints before editing.
 
+## Resource LOB source (required)
+- Resource LOB comes from the employee master table, `gold.Employee_Master`, joined to the report's people by HRID. Do not take it from `gold.Resources.LOB_Id`.
+- Name: `Employee_Master.LOB_ID` -> `gold.LOB.LOB_Name`. If `LOB_ID` is empty, use `Employee_Master.Line_Of_Business`. If both are empty, the person has no resource LOB.
+- Use this one value everywhere: the Resource LOB filter and its options, the name line under each person, the person panel, the Cross-LOB flag and percentage, saved views and the Excel export.
+- The filter lists the distinct resource LOBs of people in scope. Several selections are OR; it is AND with the other filters. Apply it to the people before calculating tiles, footer and counts.
+- Project LOB still comes from the project, not from the employee.
+- Before editing, report how many people have a different LOB in `Employee_Master` and in `Resources`, and how many have none.
+
 ## Changes agreed in review
 
 ### 1. Project LOB filtering
@@ -57,7 +65,7 @@ Months before the current month use actual hours. The current month and later us
 
 **Filters:** Team, Resource country, Resource LOB, Project LOB, Person. All multi-select, searchable, with checkboxes.
 - Team lists the Time Planner teams, grouped "My teams" (user is manager or lead) then "Other teams". Selecting a team alone is enough to run the report.
-- Country and Resource LOB come from the resource record. Project LOB comes from the project.
+- Country comes from the resource record. Resource LOB comes from the employee master (see "Resource LOB source"). Project LOB comes from the project.
 - OR within one filter, AND across filters. A person in two teams appears once.
 - The page opens empty. Apply loads data; with no filter chosen show "Select at least one filter before applying." Clear resets.
 - Saved views (private per user, report key `resource_utilization`) store the filters and period.
